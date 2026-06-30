@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TopoMap Pro - Saisie des coordonnées</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>🛰 SERVICE GEO-PRECISION Dr TOE & SAID-KALIL </h3>
+            <small>Saisie des coordonnées GPS</small>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered" id="tableCoord">
+
+                <thead class="table-dark">
+
+                <tr>
+
+                    <th>N°</th>
+
+                    <th>Nom du point</th>
+
+                    <th>Latitude</th>
+
+                    <th>Longitude</th>
+
+                    <th>Supprimer</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+            <button class="btn btn-success" onclick="ajouterLigne()">
+                ➕ Ajouter un point
+            </button>
+
+            <button class="btn btn-primary" onclick="ouvrirCarte()">
+                🛰 Afficher sur la carte
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

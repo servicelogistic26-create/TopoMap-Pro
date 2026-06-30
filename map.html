@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>TopoMap Pro - Carte Satellite</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+
+html,body{
+
+margin:0;
+padding:0;
+height:100%;
+
+}
+
+#map{
+
+width:100%;
+height:100%;
+
+}
+
+.info{
+
+position:absolute;
+top:10px;
+left:10px;
+z-index:1000;
+background:white;
+padding:10px;
+border-radius:8px;
+box-shadow:0 0 8px rgba(0,0,0,.3);
+
+}
+
+button{
+
+padding:8px 15px;
+cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="info">
+
+<button onclick="window.location='index.html'">
+
+⬅ Retour
+
+</button>
+
+</div>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const points=JSON.parse(localStorage.getItem("points"));
+
+if(!points || points.length==0){
+
+alert("Aucun point trouvé.");
+
+window.location="index.html";
+
+}
+
+const map=L.map('map');
+
+L.tileLayer(
+
+'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+
+{
+
+maxZoom:20,
+
+attribution:'Esri World Imagery'
+
+}
+
+).addTo(map);
+
+let liste=[];
+
+points.forEach(function(p){
+
+let marker=L.marker([p.lat,p.lng])
+
+.addTo(map)
+
+.bindPopup("<b>"+p.nom+"</b><br>"+p.lat+"<br>"+p.lng);
+
+liste.push([p.lat,p.lng]);
+
+});
+
+let poly=L.polygon(liste,{
+
+color:'red',
+
+weight:3,
+
+fillOpacity:0.2
+
+}).addTo(map);
+
+map.fitBounds(poly.getBounds());
+
+</script>
+
+</body>
+</html>
